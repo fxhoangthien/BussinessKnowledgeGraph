@@ -4297,12 +4297,92 @@
       "code": "BT01",
       "name": "Startup",
       "domain": "Business Types",
-      "status": "pending",
-      "level": "Intermediate",
+      "status": "complete",
+      "level": "advanced",
       "learning_hours": null,
-      "tags": [],
+      "tags": [
+        "startup",
+        "PMF",
+        "lean-startup",
+        "venture-capital",
+        "funding",
+        "unit-economics",
+        "cap-table",
+        "SAFE",
+        "ESOP",
+        "growth",
+        "AARRR",
+        "exit",
+        "vietnam-ecosystem",
+        "founder",
+        "vesting"
+      ],
       "vn_specific": false,
       "file": "docs/21-business-types/BT01-startup/README.md"
+    }
+  },
+  {
+    "id": "FW-ADHOC-CUSTOMER-DEVELOPMENT--STEVE-BL",
+    "type": "Framework",
+    "label": "Customer Development (Steve Blank)",
+    "properties": {
+      "adhoc": true
+    }
+  },
+  {
+    "id": "FW-ADHOC-SEAN-ELLIS-TEST",
+    "type": "Framework",
+    "label": "Sean Ellis Test",
+    "properties": {
+      "adhoc": true
+    }
+  },
+  {
+    "id": "FW-ADHOC-NORTH-STAR-METRIC",
+    "type": "Framework",
+    "label": "North Star Metric",
+    "properties": {
+      "adhoc": true
+    }
+  },
+  {
+    "id": "FW-ADHOC-T2D3",
+    "type": "Framework",
+    "label": "T2D3",
+    "properties": {
+      "adhoc": true
+    }
+  },
+  {
+    "id": "FW-ADHOC-RULE-OF-40",
+    "type": "Framework",
+    "label": "Rule of 40",
+    "properties": {
+      "adhoc": true
+    }
+  },
+  {
+    "id": "FW-ADHOC-BURN-MULTIPLE",
+    "type": "Framework",
+    "label": "Burn Multiple",
+    "properties": {
+      "adhoc": true
+    }
+  },
+  {
+    "id": "FW-ADHOC-VC-METHOD-VALUATION",
+    "type": "Framework",
+    "label": "VC Method Valuation",
+    "properties": {
+      "adhoc": true
+    }
+  },
+  {
+    "id": "FW-ADHOC-THE-MOM-TEST",
+    "type": "Framework",
+    "label": "The Mom Test",
+    "properties": {
+      "adhoc": true
     }
   },
   {
@@ -4367,6 +4447,22 @@
       "tags": [],
       "vn_specific": false,
       "file": "docs/21-business-types/BT05-international/README.md"
+    }
+  },
+  {
+    "id": "MOD-CS00",
+    "type": "Module",
+    "label": "CS00 — Case Studies Index",
+    "properties": {
+      "code": "CS00",
+      "name": "Case Studies Index",
+      "domain": "Case Studies",
+      "status": "complete",
+      "level": "Intermediate",
+      "learning_hours": null,
+      "tags": [],
+      "vn_specific": false,
+      "file": "docs/22-case-studies/README.md"
     }
   }
 ]

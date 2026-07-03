@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-07-01T06:05:59.874Z",
-  "total_nodes": 287,
-  "total_edges": 1841,
+  "generated_at": "2026-07-03T01:38:57.514Z",
+  "total_nodes": 296,
+  "total_edges": 1919,
   "nodes_by_type": {
-    "Framework": 109,
+    "Framework": 117,
     "Law": 27,
     "Standard": 18,
     "Company": 32,
-    "Module": 101
+    "Module": 102
   },
   "edges_by_relation": {
-    "relates_to": 165,
-    "implements": 132,
-    "used_in": 369,
-    "regulated_by": 383,
-    "exemplified_by": 688,
-    "prerequisite_of": 104
+    "relates_to": 180,
+    "implements": 143,
+    "used_in": 378,
+    "regulated_by": 391,
+    "exemplified_by": 719,
+    "prerequisite_of": 108
   },
   "modules": {
-    "total": 101,
-    "complete": 78,
-    "pending": 19
+    "total": 102,
+    "complete": 80,
+    "pending": 18
   }
 }

@@ -9203,5 +9203,395 @@
     "from": "MOD-AI05",
     "to": "CO-SAP",
     "relation": "exemplified_by"
+  },
+  {
+    "from": "MOD-F01",
+    "to": "MOD-BT01",
+    "relation": "prerequisite_of"
+  },
+  {
+    "from": "MOD-B01",
+    "to": "MOD-BT01",
+    "relation": "prerequisite_of"
+  },
+  {
+    "from": "MOD-S01",
+    "to": "MOD-BT01",
+    "relation": "prerequisite_of"
+  },
+  {
+    "from": "MOD-FI01",
+    "to": "MOD-BT01",
+    "relation": "prerequisite_of"
+  },
+  {
+    "from": "MOD-B01",
+    "to": "MOD-BT01",
+    "relation": "relates_to"
+  },
+  {
+    "from": "MOD-B02",
+    "to": "MOD-BT01",
+    "relation": "relates_to"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "MOD-S01",
+    "relation": "relates_to"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "MOD-S02",
+    "relation": "relates_to"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "MOD-FI01",
+    "relation": "relates_to"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "MOD-FI02",
+    "relation": "relates_to"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "MOD-FI03",
+    "relation": "relates_to"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "MOD-HR01",
+    "relation": "relates_to"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "MOD-HR03",
+    "relation": "relates_to"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "MOD-M01",
+    "relation": "relates_to"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "MOD-M02",
+    "relation": "relates_to"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "MOD-L01",
+    "relation": "relates_to"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "MOD-PR01",
+    "relation": "relates_to"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "MOD-IN01",
+    "relation": "relates_to"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "MOD-BT02",
+    "relation": "relates_to"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "FW-LEAN",
+    "relation": "implements"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "FW-ADHOC-CUSTOMER-DEVELOPMENT--STEVE-BL",
+    "relation": "implements"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "FW-ADHOC-SEAN-ELLIS-TEST",
+    "relation": "implements"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "FW-AARRR",
+    "relation": "implements"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "FW-ADHOC-GROWTH-LOOPS",
+    "relation": "implements"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "FW-ADHOC-NORTH-STAR-METRIC",
+    "relation": "implements"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "FW-ADHOC-T2D3",
+    "relation": "implements"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "FW-ADHOC-RULE-OF-40",
+    "relation": "implements"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "FW-ADHOC-BURN-MULTIPLE",
+    "relation": "implements"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "FW-ADHOC-VC-METHOD-VALUATION",
+    "relation": "implements"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "FW-ADHOC-THE-MOM-TEST",
+    "relation": "implements"
+  },
+  {
+    "from": "FW-OKR",
+    "to": "MOD-BT01",
+    "relation": "used_in"
+  },
+  {
+    "from": "FW-BSC",
+    "to": "MOD-BT01",
+    "relation": "used_in"
+  },
+  {
+    "from": "FW-BMC",
+    "to": "MOD-BT01",
+    "relation": "used_in"
+  },
+  {
+    "from": "FW-LEAN",
+    "to": "MOD-BT01",
+    "relation": "used_in"
+  },
+  {
+    "from": "FW-SCOR",
+    "to": "MOD-BT01",
+    "relation": "used_in"
+  },
+  {
+    "from": "FW-AARRR",
+    "to": "MOD-BT01",
+    "relation": "used_in"
+  },
+  {
+    "from": "FW-DCF",
+    "to": "MOD-BT01",
+    "relation": "used_in"
+  },
+  {
+    "from": "FW-JTBD",
+    "to": "MOD-BT01",
+    "relation": "used_in"
+  },
+  {
+    "from": "FW-NPS",
+    "to": "MOD-BT01",
+    "relation": "used_in"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "LAW-DN-2020",
+    "relation": "regulated_by"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "LAW-ĐT-2020",
+    "relation": "regulated_by"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "LAW-BHXH-2014",
+    "relation": "regulated_by"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "LAW-THUETNDN",
+    "relation": "regulated_by"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "LAW-THUETNCN",
+    "relation": "regulated_by"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "STD-VAS",
+    "relation": "regulated_by"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "STD-GRI",
+    "relation": "regulated_by"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "CO-MASAN",
+    "relation": "exemplified_by"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "CO-VINGROUP",
+    "relation": "exemplified_by"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "CO-FPT",
+    "relation": "exemplified_by"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "CO-VIETTEL",
+    "relation": "exemplified_by"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "CO-VNG",
+    "relation": "exemplified_by"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "CO-MOMO",
+    "relation": "exemplified_by"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "CO-SHOPEE-VN",
+    "relation": "exemplified_by"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "CO-TIKI",
+    "relation": "exemplified_by"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "CO-LAZADA-VN",
+    "relation": "exemplified_by"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "CO-GRAB-VN",
+    "relation": "exemplified_by"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "CO-BE",
+    "relation": "exemplified_by"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "CO-INTEL-VN",
+    "relation": "exemplified_by"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "CO-GOOGLE",
+    "relation": "exemplified_by"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "CO-SAP",
+    "relation": "exemplified_by"
+  },
+  {
+    "from": "MOD-BT01",
+    "to": "CO-HUBSPOT",
+    "relation": "exemplified_by"
+  },
+  {
+    "from": "MOD-CS00",
+    "to": "STD-GRI",
+    "relation": "regulated_by"
+  },
+  {
+    "from": "MOD-CS00",
+    "to": "CO-VINAMILK",
+    "relation": "exemplified_by"
+  },
+  {
+    "from": "MOD-CS00",
+    "to": "CO-MASAN",
+    "relation": "exemplified_by"
+  },
+  {
+    "from": "MOD-CS00",
+    "to": "CO-THACO",
+    "relation": "exemplified_by"
+  },
+  {
+    "from": "MOD-CS00",
+    "to": "CO-VINGROUP",
+    "relation": "exemplified_by"
+  },
+  {
+    "from": "MOD-CS00",
+    "to": "CO-FPT",
+    "relation": "exemplified_by"
+  },
+  {
+    "from": "MOD-CS00",
+    "to": "CO-VNG",
+    "relation": "exemplified_by"
+  },
+  {
+    "from": "MOD-CS00",
+    "to": "CO-MOMO",
+    "relation": "exemplified_by"
+  },
+  {
+    "from": "MOD-CS00",
+    "to": "CO-SHOPEE-VN",
+    "relation": "exemplified_by"
+  },
+  {
+    "from": "MOD-CS00",
+    "to": "CO-TIKI",
+    "relation": "exemplified_by"
+  },
+  {
+    "from": "MOD-CS00",
+    "to": "CO-LAZADA-VN",
+    "relation": "exemplified_by"
+  },
+  {
+    "from": "MOD-CS00",
+    "to": "CO-BE",
+    "relation": "exemplified_by"
+  },
+  {
+    "from": "MOD-CS00",
+    "to": "CO-GHN",
+    "relation": "exemplified_by"
+  },
+  {
+    "from": "MOD-CS00",
+    "to": "CO-GHTK",
+    "relation": "exemplified_by"
+  },
+  {
+    "from": "MOD-CS00",
+    "to": "CO-TECHCOMBANK",
+    "relation": "exemplified_by"
+  },
+  {
+    "from": "MOD-CS00",
+    "to": "CO-SAMSUNG-VN",
+    "relation": "exemplified_by"
+  },
+  {
+    "from": "MOD-CS00",
+    "to": "CO-AMAZON",
+    "relation": "exemplified_by"
   }
 ]
