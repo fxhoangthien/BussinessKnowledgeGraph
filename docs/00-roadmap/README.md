@@ -186,6 +186,15 @@ Layer 6 (Reference):   22 → 23 → 24 → 25
 | 21-business-types | Business Types | 5 | 🔲 pending | |
 | **TOTAL** | | **101** | **82 complete** | |
 
+### Domain tham khảo (Reference)
+
+| Folder | Nội dung | Trạng thái | Ghi chú |
+|--------|----------|:----------:|---------|
+| 22-case-studies | Case Studies | ✅ complete | 14 case: 7 by-industry · 3 by-size · 4 by-topic |
+| 23-templates | Templates | ✅ complete | MODULE_TEMPLATE + mini |
+| 24-prompts | AI Prompts | ✅ complete | |
+| 25-glossary | Glossary | ✅ complete | |
+
 ---
 
 ## Cách dùng tài liệu

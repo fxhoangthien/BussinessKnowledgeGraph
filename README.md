@@ -70,7 +70,7 @@ Business OS Handbook giải quyết tất cả:
 ✅ **101 modules** trải rộng 25 domains — từ kế toán đến chiến lược, từ vận hành đến pháp lý  
 ✅ **Mỗi module biết context** — prerequisites, related modules, frameworks, luật áp dụng  
 ✅ **VN-first** — VAS, BLLĐ 2019, lương tối thiểu vùng, Luật DN 2020, case study Vinamilk/Masan  
-✅ **Knowledge Graph** — 287 nodes, 1.741 edges, query CLI + AI natural language  
+✅ **Knowledge Graph** — 296 nodes, 1.919 edges, query CLI + AI natural language  
 ✅ **AI-ready** — JSON metadata chuẩn, structured ontology, dùng được cho RAG và AI agent  
 ✅ **40 sections + 10 formats** mỗi module — Mermaid, Flashcards, Cheat Sheet, JSON, Prompt  
 
@@ -130,7 +130,7 @@ Cần AI? Thêm API key hoặc cài Ollama — xem [Trợ lý AI](#-trợ-lý-ai
 │  │                        used_in · defines                │   │
 │  │                        exemplified_by · supersedes      │   │
 │  │                                                         │   │
-│  │  Nodes: 287  │  Edges: 1.741  │  Entities: 122         │   │
+│  │  Nodes: 296  │  Edges: 1.919  │  Entities: 122         │   │
 │  │  ├── frameworks.json  (45 frameworks)                   │   │
 │  │  ├── laws.json        (27 luật VN + quốc tế)           │   │
 │  │  ├── standards.json   (18 chuẩn kế toán/chất lượng)   │   │
@@ -194,7 +194,7 @@ docs/**/*.md  ──build──▶  graph/nodes.json + edges.json
 | 19 | Governance & ESG | GV01–GV04 | 🔄 |
 | 20 | Corporate Events | CE01–CE04 | 🔄 |
 | 21 | Business Types | BT01–BT05 | 🔄 |
-| 22 | Case Studies | — | 🔄 |
+| 22 | Case Studies | 14 case studies | ✅ |
 | 23 | Templates | — | ✅ |
 | 24 | AI Prompts | — | ✅ |
 | 25 | Glossary | — | ✅ |
@@ -207,7 +207,7 @@ Cấu trúc thư mục đầy đủ: [docs/](docs/)
 
 ## 🔍 Knowledge Graph
 
-287 nodes · 1.741 edges · alias matching (tên VN/EN/số hiệu đều tìm được)
+296 nodes · 1.919 edges · alias matching (tên VN/EN/số hiệu đều tìm được)
 
 ```bash
 # Module — xem prereqs, related, frameworks, luật, case studies
@@ -448,8 +448,8 @@ BussinessKnowledgeGraph/
 │       └── convert.mjs          ← Markdown → PDF
 │
 ├── graph/                       ← Generated (gitignored)
-│   ├── nodes.json               ← 287 nodes
-│   ├── edges.json               ← 1.741 edges
+│   ├── nodes.json               ← 296 nodes
+│   ├── edges.json               ← 1.919 edges
 │   └── stats.json
 │
 └── output/                      ← PDF output (gitignored)
