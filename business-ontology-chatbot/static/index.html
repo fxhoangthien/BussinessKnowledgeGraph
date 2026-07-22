@@ -137,10 +137,16 @@
 
     #graph-canvas {
       width: 100%;
-      height: 320px;
+      height: 380px;
       background: var(--paper);
       border: 1px solid var(--line);
       border-radius: 10px;
+    }
+
+    .graph-hint {
+      margin: 0 0 0.45rem;
+      font-size: 0.78rem;
+      color: var(--muted);
     }
 
     .graph-node circle {
@@ -150,30 +156,39 @@
       cursor: pointer;
     }
 
-    .graph-node.type-module circle { stroke: var(--navy); }
-    .graph-node.type-framework circle { stroke: #6d4c9f; }
-    .graph-node.type-concept circle { stroke: #1f6f78; }
-    .graph-node.type-standard circle { stroke: #8a5a12; }
-    .graph-node.type-law circle { stroke: #7a2e2e; }
-    .graph-node.type-company circle { stroke: #2e5d3a; }
+    .graph-node.type-module circle { stroke: var(--navy); fill: #e8f0f6; }
+    .graph-node.type-framework circle { stroke: #6d4c9f; fill: #f3eef8; }
+    .graph-node.type-concept circle { stroke: #1f6f78; fill: #e8f4f5; }
+    .graph-node.type-standard circle { stroke: #8a5a12; fill: #f7f0e4; }
+    .graph-node.type-law circle { stroke: #7a2e2e; fill: #f8ecec; }
+    .graph-node.type-company circle { stroke: #2e5d3a; fill: #eaf3ec; }
 
-    .graph-node-label {
-      font-size: 10px;
-      text-anchor: middle;
-      fill: var(--ink);
+    .graph-node.is-seed circle {
+      stroke-width: 3px;
+      filter: drop-shadow(0 0 2px rgba(23, 63, 95, 0.35));
     }
 
-    .graph-node.is-dimmed { opacity: 0.25; }
+    .graph-node-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-anchor: middle;
+      fill: var(--ink);
+      pointer-events: none;
+    }
+
+    .graph-node.is-dimmed { opacity: 0.18; }
+    .graph-edge.is-dimmed { opacity: 0.12; }
 
     .graph-edge {
-      stroke: var(--line);
-      stroke-width: 1.5px;
+      stroke: #c4b8a4;
+      stroke-width: 1.25px;
     }
 
     .graph-edge-label {
       font-size: 8px;
       text-anchor: middle;
       fill: var(--muted);
+      pointer-events: none;
     }
 
     #graph-detail { margin-top: 0.6rem; font-size: 0.85rem; }
@@ -631,7 +646,8 @@
             <button type="button" id="btn-expand-graph">Mở rộng toàn đồ thị</button>
             <button type="button" id="btn-subgraph" hidden>Quay về subgraph câu hỏi</button>
           </div>
-          <svg id="graph-canvas" viewBox="0 0 480 320" role="img" aria-label="Sơ đồ quan hệ thực thể"></svg>
+          <p class="graph-hint" id="graph-hint">Click một node để xem quan hệ. Label chỉ hiện khi đồ thị gọn hoặc khi chọn node.</p>
+          <svg id="graph-canvas" viewBox="0 0 520 380" role="img" aria-label="Sơ đồ quan hệ thực thể"></svg>
           <div id="graph-detail"></div>
         </div>
         <div id="panel-modules" role="tabpanel" aria-labelledby="tab-modules" hidden>
@@ -915,32 +931,47 @@
       return parseJsonResponse(res);
     }
 
-    const GRAPH_WIDTH = 480;
-    const GRAPH_HEIGHT = 320;
+    const GRAPH_WIDTH = 520;
+    const GRAPH_HEIGHT = 380;
+
+    function shortNodeLabel(node) {
+      if (node.type === 'Module' && node.id.indexOf('MOD-') === 0) {
+        return node.id.slice(4);
+      }
+      const label = String(node.label || node.id);
+      if (label.length <= 18) return label;
+      return label.slice(0, 16) + '…';
+    }
 
     function computeLayout(nodes, edges) {
       const positions = {};
-      const total = nodes.length;
+      const total = Math.max(nodes.length, 1);
+      const radius = Math.min(GRAPH_WIDTH, GRAPH_HEIGHT) * (total <= 12 ? 0.32 : 0.38);
       nodes.forEach((node, idx) => {
-        const angle = (idx / Math.max(total, 1)) * Math.PI * 2;
+        const angle = (idx / total) * Math.PI * 2 - Math.PI / 2;
         positions[node.id] = {
-          x: GRAPH_WIDTH / 2 + Math.cos(angle) * (GRAPH_WIDTH / 3),
-          y: GRAPH_HEIGHT / 2 + Math.sin(angle) * (GRAPH_HEIGHT / 3),
+          x: GRAPH_WIDTH / 2 + Math.cos(angle) * radius,
+          y: GRAPH_HEIGHT / 2 + Math.sin(angle) * radius,
         };
       });
       const pairs = edges
         .map((edge) => [positions[edge.from_id], positions[edge.to_id]])
         .filter(([a, b]) => a && b);
 
-      for (let tick = 0; tick < 80; tick += 1) {
-        for (let i = 0; i < total; i += 1) {
-          for (let j = i + 1; j < total; j += 1) {
+      const repulsion = 1800 + total * 90;
+      const linkLen = total <= 12 ? 130 : 95;
+      const ticks = total <= 20 ? 100 : 140;
+      const pad = total <= 12 ? 36 : 18;
+
+      for (let tick = 0; tick < ticks; tick += 1) {
+        for (let i = 0; i < nodes.length; i += 1) {
+          for (let j = i + 1; j < nodes.length; j += 1) {
             const a = positions[nodes[i].id];
             const b = positions[nodes[j].id];
             let dx = a.x - b.x;
             let dy = a.y - b.y;
             const dist = Math.sqrt(dx * dx + dy * dy) || 0.01;
-            const force = 900 / (dist * dist);
+            const force = Math.min(28, repulsion / (dist * dist));
             dx = (dx / dist) * force;
             dy = (dy / dist) * force;
             a.x += dx; a.y += dy;
@@ -951,16 +982,19 @@
           const dx = b.x - a.x;
           const dy = b.y - a.y;
           const dist = Math.sqrt(dx * dx + dy * dy) || 0.01;
-          const force = (dist - 110) * 0.02;
+          const force = (dist - linkLen) * 0.035;
           const fx = (dx / dist) * force;
           const fy = (dy / dist) * force;
           a.x += fx; a.y += fy;
           b.x -= fx; b.y -= fy;
         });
+        // Mild centering so clusters stay in view without crushing into borders.
         nodes.forEach((node) => {
           const p = positions[node.id];
-          p.x = Math.min(GRAPH_WIDTH - 24, Math.max(24, p.x));
-          p.y = Math.min(GRAPH_HEIGHT - 24, Math.max(24, p.y));
+          p.x += (GRAPH_WIDTH / 2 - p.x) * 0.01;
+          p.y += (GRAPH_HEIGHT / 2 - p.y) * 0.01;
+          p.x = Math.min(GRAPH_WIDTH - pad, Math.max(pad, p.x));
+          p.y = Math.min(GRAPH_HEIGHT - pad, Math.max(pad, p.y));
         });
       }
       return positions;
@@ -987,15 +1021,32 @@
         if (edge.to_id === node.id) neighborIds.add(edge.from_id);
       });
       svg.querySelectorAll('.graph-node').forEach((g) => {
-        g.classList.toggle('is-dimmed', !neighborIds.has(g.dataset.nodeId));
+        const active = neighborIds.has(g.dataset.nodeId);
+        g.classList.toggle('is-dimmed', !active);
+        const label = g.querySelector('.graph-node-label');
+        if (label) label.style.display = active ? '' : 'none';
+      });
+      svg.querySelectorAll('.graph-edge').forEach((line) => {
+        const fromId = line.dataset.fromId;
+        const toId = line.dataset.toId;
+        const active = neighborIds.has(fromId) && neighborIds.has(toId);
+        line.classList.toggle('is-dimmed', !active);
       });
       const aliases = (node.aliases || []).join(', ');
+      const related = edges
+        .filter((edge) => edge.from_id === node.id || edge.to_id === node.id)
+        .map((edge) => escapeHtml(edge.relation) + ': ' + escapeHtml(
+          edge.from_id === node.id ? edge.to_id : edge.from_id
+        ));
       document.getElementById('graph-detail').innerHTML =
         '<div class="node-detail">' +
         '<p class="entity-type">' + escapeHtml(node.type) + '</p>' +
         '<p class="entity-label">' + escapeHtml(node.label) + '</p>' +
         '<p class="entity-id">' + escapeHtml(node.id) + '</p>' +
         (aliases ? '<p class="module-source">' + escapeHtml(aliases) + '</p>' : '') +
+        (related.length
+          ? '<p class="module-source">' + related.join('<br>') + '</p>'
+          : '') +
         '</div>';
     }
 
@@ -1009,8 +1060,18 @@
         renderGraphEmpty();
         return;
       }
+      const dense = nodes.length > 14;
+      const showEdgeLabels = !dense && edges.length <= 8;
       const positions = computeLayout(nodes, edges);
       const svgns = 'http://www.w3.org/2000/svg';
+      const seedSet = new Set(lastSeedIds || []);
+
+      const hint = document.getElementById('graph-hint');
+      if (hint) {
+        hint.textContent = dense
+          ? 'Đồ thị đang dày — chỉ hiện label khi chọn node. Click một vòng tròn để lọc láng giềng.'
+          : 'Click một node để xem quan hệ xung quanh.';
+      }
 
       edges.forEach((edge) => {
         const a = positions[edge.from_id];
@@ -1022,44 +1083,67 @@
         line.setAttribute('x2', b.x);
         line.setAttribute('y2', b.y);
         line.setAttribute('class', 'graph-edge');
+        line.dataset.fromId = edge.from_id;
+        line.dataset.toId = edge.to_id;
         svg.appendChild(line);
 
-        const label = document.createElementNS(svgns, 'text');
-        label.setAttribute('x', (a.x + b.x) / 2);
-        label.setAttribute('y', (a.y + b.y) / 2);
-        label.setAttribute('class', 'graph-edge-label');
-        label.textContent = edge.relation;
-        svg.appendChild(label);
+        if (showEdgeLabels) {
+          const label = document.createElementNS(svgns, 'text');
+          label.setAttribute('x', (a.x + b.x) / 2);
+          label.setAttribute('y', (a.y + b.y) / 2 - 4);
+          label.setAttribute('class', 'graph-edge-label');
+          label.textContent = edge.relation;
+          svg.appendChild(label);
+        }
       });
 
       nodes.forEach((node) => {
         const p = positions[node.id];
         const typeClass = ENTITY_TYPE_CLASSES[node.type] || 'type-other';
         const g = document.createElementNS(svgns, 'g');
-        g.setAttribute('class', 'graph-node ' + typeClass);
+        const isSeed = seedSet.has(node.id);
+        g.setAttribute(
+          'class',
+          'graph-node ' + typeClass + (isSeed ? ' is-seed' : '')
+        );
         g.dataset.nodeId = node.id;
 
         const circle = document.createElementNS(svgns, 'circle');
         circle.setAttribute('cx', p.x);
         circle.setAttribute('cy', p.y);
-        circle.setAttribute('r', 16);
+        circle.setAttribute('r', dense ? 9 : 14);
         g.appendChild(circle);
+
+        const title = document.createElementNS(svgns, 'title');
+        title.textContent = `${node.label} (${node.id})`;
+        g.appendChild(title);
 
         const text = document.createElementNS(svgns, 'text');
         text.setAttribute('x', p.x);
-        text.setAttribute('y', p.y + 28);
+        text.setAttribute('y', p.y + (dense ? 20 : 26));
         text.setAttribute('class', 'graph-node-label');
-        text.textContent = node.label;
+        text.textContent = shortNodeLabel(node);
+        if (dense && !isSeed) {
+          text.style.display = 'none';
+        }
         g.appendChild(text);
 
         g.addEventListener('click', () => selectGraphNode(node, edges));
         svg.appendChild(g);
       });
 
+      // Prefer focusing a seed node so the first glance is readable.
+      const focus =
+        nodes.find((node) => seedSet.has(node.id)) ||
+        (nodes.length <= 14 ? nodes[0] : null);
+      if (focus) {
+        selectGraphNode(focus, edges);
+      }
+
       if (data.truncated) {
         const note = document.createElement('p');
         note.className = 'panel-empty';
-        note.textContent = 'Đã giới hạn số node hiển thị.';
+        note.textContent = 'Đã giới hạn số node — chọn node để xem quan hệ, hoặc quay về subgraph câu hỏi.';
         document.getElementById('graph-detail').appendChild(note);
       }
     }
@@ -1073,7 +1157,12 @@
         return;
       }
       try {
-        const data = await fetchGraph({ mode: 'subgraph', seed_ids: lastSeedIds.join(','), depth: 1 });
+        const data = await fetchGraph({
+          mode: 'subgraph',
+          seed_ids: lastSeedIds.join(','),
+          depth: 1,
+          limit: 40,
+        });
         renderGraph(data);
       } catch (err) {
         renderGraphError(String(err.message));
@@ -1084,7 +1173,13 @@
       graphMode = 'full';
       document.getElementById('btn-subgraph').hidden = false;
       try {
-        const data = await fetchGraph({ mode: 'full', limit: 120 });
+        // Prefer Module + Law + Framework for demo readability; seed neighborhood kept by API.
+        const data = await fetchGraph({
+          mode: 'full',
+          seed_ids: lastSeedIds.join(','),
+          types: 'Module,Law,Framework',
+          limit: 45,
+        });
         renderGraph(data);
       } catch (err) {
         renderGraphError(String(err.message));
