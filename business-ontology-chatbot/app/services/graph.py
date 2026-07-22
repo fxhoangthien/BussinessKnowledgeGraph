@@ -9,7 +9,13 @@ from pathlib import Path
 
 from pydantic import BaseModel, Field
 
-from app.schemas.chat import EntityCard, GraphSliceResponse, RelationCard
+from app.schemas.chat import (
+    EntityCard,
+    GraphEdgeView,
+    GraphNodeView,
+    GraphSliceResponse,
+    RelationCard,
+)
 
 
 class GraphNode(BaseModel):
@@ -172,18 +178,19 @@ class GraphService:
                 return self.nodes[node_id]
         return None
 
-    def _entity_card(self, node: GraphNode) -> EntityCard:
+    @staticmethod
+    def _node_aliases(node: GraphNode) -> list[str]:
         raw_aliases = node.properties.get("aliases", [])
-        aliases = (
-            [str(alias) for alias in raw_aliases]
-            if isinstance(raw_aliases, list)
-            else []
-        )
+        if isinstance(raw_aliases, list):
+            return [str(alias) for alias in raw_aliases]
+        return []
+
+    def _entity_card(self, node: GraphNode) -> EntityCard:
         return EntityCard(
             id=node.id,
             type=node.type,
             label=node.label,
-            aliases=aliases,
+            aliases=self._node_aliases(node),
             properties=node.properties,
         )
 
@@ -325,8 +332,6 @@ class GraphService:
         types: Sequence[str] | None = None,
         limit: int = 120,
     ) -> GraphSliceResponse:
-        from app.schemas.chat import GraphEdgeView, GraphNodeView, GraphSliceResponse
-
         resolved_mode = "full" if mode == "full" else "subgraph"
         depth = max(1, min(int(depth), 2))
         limit = max(1, min(int(limit), 300))
@@ -387,11 +392,7 @@ class GraphService:
                 id=node.id,
                 type=node.type,
                 label=node.label,
-                aliases=(
-                    [str(a) for a in node.properties.get("aliases", [])]
-                    if isinstance(node.properties.get("aliases", []), list)
-                    else []
-                ),
+                aliases=self._node_aliases(node),
             )
             for node_id in ordered_ids
             for node in [self.nodes[node_id]]

@@ -273,3 +273,77 @@ def test_slice_graph_ignores_unknown_seeds(tmp_path: Path) -> None:
     result = graph.slice_graph(mode="subgraph", seed_ids=["MISSING"], depth=1)
     assert result.nodes == []
     assert result.edges == []
+
+
+def test_slice_graph_full_prefers_seed_neighborhood_when_truncating(
+    tmp_path: Path,
+) -> None:
+    _write_graph(tmp_path)
+    graph = GraphService.load(tmp_path)
+    result = graph.slice_graph(
+        mode="full",
+        seed_ids=["MOD-HR02"],
+        limit=3,
+    )
+    ids = {node.id for node in result.nodes}
+    assert len(ids) == 3
+    assert result.truncated is True
+    assert "MOD-HR02" in ids
+    seed_neighborhood = {"MOD-HR02", "MOD-HR01", "LAW-BLLD", "STD-IFRS15"}
+    assert ids.issubset(seed_neighborhood)
+    assert "LAW-ND13" not in ids
+    assert "STD-IFRS16" not in ids
+    assert "FW-OKR" not in ids
+
+
+def test_slice_graph_clamps_depth_and_limit(tmp_path: Path) -> None:
+    graph_dir = tmp_path / "chain"
+    graph_dir.mkdir()
+    nodes = [
+        {
+            "id": f"MOD-N{i}",
+            "type": "Module",
+            "label": f"N{i}",
+            "properties": {"code": f"N{i}"},
+        }
+        for i in range(5)
+    ]
+    edges = [
+        {"from": f"MOD-N{i}", "to": f"MOD-N{i + 1}", "relation": "prerequisite_of"}
+        for i in range(4)
+    ]
+    (graph_dir / "nodes.json").write_text(json.dumps(nodes), encoding="utf-8")
+    (graph_dir / "edges.json").write_text(json.dumps(edges), encoding="utf-8")
+    graph = GraphService.load(graph_dir)
+
+    depth_two = graph.slice_graph(
+        mode="subgraph", seed_ids=["MOD-N0"], depth=2, limit=300
+    )
+    depth_five = graph.slice_graph(
+        mode="subgraph", seed_ids=["MOD-N0"], depth=5, limit=300
+    )
+    ids_two = {node.id for node in depth_two.nodes}
+    ids_five = {node.id for node in depth_five.nodes}
+    assert ids_five == ids_two
+    assert ids_two == {"MOD-N0", "MOD-N1", "MOD-N2"}
+    assert "MOD-N3" not in ids_five
+    assert "MOD-N4" not in ids_five
+
+    uncapped_small = graph.slice_graph(mode="full", seed_ids=[], limit=500)
+    assert len(uncapped_small.nodes) == 5
+    assert uncapped_small.truncated is False
+
+    large_dir = tmp_path / "large"
+    large_dir.mkdir()
+    large_nodes = [
+        {"id": f"MOD-X{i}", "type": "Module", "label": f"X{i}", "properties": {}}
+        for i in range(350)
+    ]
+    (large_dir / "nodes.json").write_text(
+        json.dumps(large_nodes), encoding="utf-8"
+    )
+    (large_dir / "edges.json").write_text("[]", encoding="utf-8")
+    large_graph = GraphService.load(large_dir)
+    capped = large_graph.slice_graph(mode="full", seed_ids=[], limit=500)
+    assert len(capped.nodes) == 300
+    assert capped.truncated is True
