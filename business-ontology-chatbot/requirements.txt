@@ -1,0 +1,9 @@
+fastapi
+httpx
+joblib
+pydantic>=2
+pytest
+PyYAML
+scikit-learn
+scipy
+uvicorn

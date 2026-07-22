@@ -116,8 +116,9 @@ class SafeMarkdownTests(unittest.TestCase):
 
 class ApiContractTests(unittest.TestCase):
     def test_chat_endpoint_and_payload(self) -> None:
-        self.assertIn("fetch('/api/v1/chat'", HTML)
+        self.assertIn("apiFetch('/api/v1/chat'", HTML)
         self.assertIn("JSON.stringify({ message, top_k: 5 })", HTML)
+        self.assertIn("ngrok-skip-browser-warning", HTML)
 
     def test_bot_answer_defers_evidence_to_panel(self) -> None:
         bot = _extract_function("renderBotAnswer")
@@ -134,8 +135,8 @@ class ApiContractTests(unittest.TestCase):
             "Bằng chứng",
             "Đồ thị",
             "Modules",
-            "fetch('/api/v1/graph'",
-            "fetch('/api/v1/modules'",
+            "apiFetch('/api/v1/graph'",
+            "apiFetch('/api/v1/modules'",
             "function updateEvidencePanel(",
             "function renderGraph(",
             "function loadModules(",

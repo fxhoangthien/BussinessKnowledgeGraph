@@ -1004,6 +1004,16 @@
       document.getElementById('tab-' + key).addEventListener('click', () => selectTab(key));
     });
 
+    const API_HEADERS = { 'ngrok-skip-browser-warning': 'true' };
+
+    function apiFetch(url, options) {
+      const opts = options || {};
+      return fetch(url, {
+        ...opts,
+        headers: { ...API_HEADERS, ...(opts.headers || {}) },
+      });
+    }
+
     async function parseJsonResponse(res) {
       const raw = await res.text();
       let data;
@@ -1021,18 +1031,18 @@
 
     async function fetchGraph(params) {
       const qs = new URLSearchParams(params).toString();
-      const res = await fetch('/api/v1/graph' + (qs ? '?' + qs : ''));
+      const res = await apiFetch('/api/v1/graph' + (qs ? '?' + qs : ''));
       return parseJsonResponse(res);
     }
 
     async function fetchModules(params) {
       const qs = new URLSearchParams(params).toString();
-      const res = await fetch('/api/v1/modules' + (qs ? '?' + qs : ''));
+      const res = await apiFetch('/api/v1/modules' + (qs ? '?' + qs : ''));
       return parseJsonResponse(res);
     }
 
     async function fetchModuleDetail(code) {
-      const res = await fetch('/api/v1/modules/' + encodeURIComponent(code));
+      const res = await apiFetch('/api/v1/modules/' + encodeURIComponent(code));
       return parseJsonResponse(res);
     }
 
@@ -1386,7 +1396,7 @@
       log.setAttribute('aria-busy', 'true');
       const loading = addMsg('bot', 'Đang tra cứu…', 'loading');
       try {
-        const res = await fetch('/api/v1/chat', {
+        const res = await apiFetch('/api/v1/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ message, top_k: 5 }),
