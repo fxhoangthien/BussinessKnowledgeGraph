@@ -1,0 +1,14 @@
+paths:
+  docs: ../docs
+  schema: ../schema
+  graph: ../graph
+  index: data/index
+
+retrieval:
+  top_k: 5
+  max_context_chunks: 8
+
+llm:
+  backend: gemini
+  model: gemini-flash-latest
+  timeout_seconds: 30
