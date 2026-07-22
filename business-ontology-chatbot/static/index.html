@@ -116,6 +116,53 @@
       color: var(--muted);
     }
 
+    .evidence-intro {
+      margin-bottom: 0.85rem;
+      padding: 0.65rem 0.8rem;
+      background: var(--chip-bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+
+    .evidence-intro-title {
+      margin: 0 0 0.35rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .evidence-steps {
+      margin: 0.35rem 0 0.5rem;
+      padding-left: 1.15rem;
+    }
+
+    .evidence-steps li { margin-bottom: 0.25rem; }
+
+    .evidence-intro-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .entity-card.is-primary {
+      border-color: var(--navy);
+      background: #e8f0f6;
+    }
+
+    .entity-card .entity-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+
+    .relation-chip .relation-desc {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
     .graph-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -682,6 +729,17 @@
       open_qa: 'Hỏi đáp mở',
     };
 
+    const RELATION_LABELS = {
+      regulated_by: 'Chịu quy định bởi',
+      prerequisite_of: 'Tiên quyết của',
+      relates_to: 'Liên quan tới',
+      implements: 'Áp dụng',
+      used_in: 'Được dùng trong',
+      exemplified_by: 'Ví dụ minh họa',
+      defines: 'Định nghĩa',
+      supersedes: 'Thay thế',
+    };
+
     const LLM_LABELS = {
       gemini: 'Gemini',
       extractive: 'Trích xuất',
@@ -768,23 +826,30 @@
       return out.join('');
     }
 
-    function renderEntities(entities) {
+    function renderEntities(entities, primaryId) {
       const items = entities || [];
       if (!items.length) return '';
-      const cards = items.map((entity) => {
+      const cards = items.slice(0, 8).map((entity) => {
         const typeClass = ENTITY_TYPE_CLASSES[entity.type] || 'type-other';
+        const isPrimary = primaryId && entity.id === primaryId;
         return (
-          '<span class="entity-card">' +
+          '<span class="entity-card' + (isPrimary ? ' is-primary' : '') + '">' +
+          (isPrimary ? '<span class="entity-badge">Trọng tâm câu hỏi</span>' : '') +
           '<span class="entity-type ' + typeClass + '">' + escapeHtml(entity.type) + '</span>' +
           '<span class="entity-label">' + escapeHtml(entity.label) + '</span>' +
           '<span class="entity-id">' + escapeHtml(entity.id) + '</span>' +
           '</span>'
         );
       }).join('');
+      const more = items.length > 8
+        ? '<p class="evidence-intro-note">+ ' + (items.length - 8) + ' thực thể khác (xem tab Đồ thị)</p>'
+        : '';
       return (
         '<div class="card-block">' +
-        '<p class="card-block-title">Thực thể</p>' +
+        '<p class="card-block-title">Thực thể trong ontology</p>' +
+        '<p class="evidence-intro-note">Khái niệm/luật/module được nhận diện từ câu hỏi và đồ thị.</p>' +
         '<div class="entity-cards">' + cards + '</div>' +
+        more +
         '</div>'
       );
     }
@@ -792,15 +857,20 @@
     function renderRelations(relations) {
       const items = relations || [];
       if (!items.length) return '';
-      const chips = items.map((relation) => (
-        '<span class="relation-chip">' +
-        '<span class="relation-type">' + escapeHtml(relation.type) + '</span>' +
-        '<span>' + escapeHtml(relation.label) + '</span>' +
-        '</span>'
-      )).join('');
+      const chips = items.slice(0, 6).map((relation) => {
+        const typeLabel = RELATION_LABELS[relation.type] || relation.type;
+        return (
+          '<span class="relation-chip">' +
+          '<span class="relation-type">' + escapeHtml(relation.type) + '</span>' +
+          '<span class="relation-desc">' + escapeHtml(typeLabel) + '</span>' +
+          '<span>' + escapeHtml(relation.label) + '</span>' +
+          '</span>'
+        );
+      }).join('');
       return (
         '<div class="card-block">' +
-        '<p class="card-block-title">Quan hệ</p>' +
+        '<p class="card-block-title">Quan hệ ontology</p>' +
+        '<p class="evidence-intro-note">Liên kết có cấu trúc giữa module, luật, framework (không phải đoạn văn).</p>' +
         '<div class="relation-chips">' + chips + '</div>' +
         '</div>'
       );
@@ -814,13 +884,13 @@
     function renderCitations(citations) {
       const items = citations || [];
       if (!items.length) return '';
-      const cards = items.map((c) => (
+      const cards = items.map((c, index) => (
         '<article class="citation-card">' +
         '<div class="citation-head">' +
         '<span class="citation-badge">' +
         escapeHtml(c.module_code) + ' · ' + escapeHtml(c.section) +
         '</span>' +
-        '<span class="citation-score">' + escapeHtml(formatScore(c.score)) + '</span>' +
+        '<span class="citation-score">#' + (index + 1) + ' · ' + escapeHtml(formatScore(c.score)) + '</span>' +
         '</div>' +
         '<p class="citation-module">' + escapeHtml(c.module_name) + '</p>' +
         '<p class="citation-snippet">' + escapeHtml(c.snippet) + '</p>' +
@@ -828,8 +898,41 @@
       )).join('');
       return (
         '<div class="card-block">' +
-        '<p class="card-block-title">Nguồn trích dẫn</p>' +
+        '<p class="card-block-title">Đoạn handbook được dùng</p>' +
+        '<p class="evidence-intro-note">Đây là nguồn gốc câu trả lời — TF-IDF chọn section khớp câu hỏi nhất. Số càng cao = càng liên quan.</p>' +
         '<div class="citation-list">' + cards + '</div>' +
+        '</div>'
+      );
+    }
+
+    function primaryEntityId(data) {
+      const modules = (data.entities || []).filter((e) => e.type === 'Module');
+      const firstCitation = (data.citations || [])[0];
+      if (data.intent === 'module_explain' && modules.length) {
+        return modules[0].id;
+      }
+      if (firstCitation) {
+        return 'MOD-' + firstCitation.module_code;
+      }
+      return modules.length ? modules[0].id : '';
+    }
+
+    function renderEvidenceIntro(data) {
+      const intent = INTENT_LABELS[data.intent] || data.intent || '';
+      const citeCount = (data.citations || []).length;
+      const entityCount = (data.entities || []).length;
+      const relationCount = (data.relations || []).length;
+      const llm = LLM_LABELS[data.llm_backend] || data.llm_backend || '';
+      return (
+        '<div class="evidence-intro">' +
+        '<p class="evidence-intro-title">Vì sao chatbot trả lời được?</p>' +
+        '<ol class="evidence-steps">' +
+        '<li><strong>Tìm đoạn văn</strong> — quét ' + citeCount + ' section handbook (TF-IDF)</li>' +
+        '<li><strong>Ghép ontology</strong> — ' + entityCount + ' thực thể, ' + relationCount + ' quan hệ từ đồ thị</li>' +
+        '<li><strong>Tổng hợp</strong> — ' + escapeHtml(llm) + ' viết câu trả lời từ hai nguồn trên</li>' +
+        '</ol>' +
+        '<p class="evidence-intro-note">Loại câu hỏi: <strong>' + escapeHtml(intent) + '</strong>. ' +
+        'Đọc <strong>Đoạn handbook</strong> trước — đó là bằng chứng trực tiếp.</p>' +
         '</div>'
       );
     }
@@ -855,7 +958,7 @@
     function renderBotAnswer(data) {
       return (
         renderMarkdown(data.answer) +
-        '<p class="evidence-cue">Chi tiết bằng chứng ở panel phải.</p>'
+        '<p class="evidence-cue"><strong>Muốn hiểu vì sao?</strong> Tab <em>Bằng chứng</em> bên phải — phần <em>Đoạn handbook</em> là nguồn gốc câu trả lời.</p>'
       );
     }
 
@@ -875,11 +978,13 @@
         root.innerHTML = '<p class="panel-empty">Hỏi một câu để xem nguồn &amp; đồ thị được dùng.</p>';
         return;
       }
+      const citations = data.citations || [];
       root.innerHTML =
         renderMeta(data) +
-        renderEntities(data.entities) +
+        renderEvidenceIntro(data) +
+        renderCitations(citations) +
         renderRelations(data.relations) +
-        renderCitations(data.citations);
+        renderEntities(data.entities, primaryEntityId(data));
     }
 
     const TABS = ['evidence', 'graph', 'modules'];
@@ -1002,7 +1107,7 @@
 
     function renderGraphEmpty() {
       document.getElementById('graph-canvas').innerHTML = '';
-      const cards = latestChat ? renderEntities(latestChat.entities) : '';
+      const cards = latestChat ? renderEntities(latestChat.entities, primaryEntityId(latestChat)) : '';
       document.getElementById('graph-detail').innerHTML =
         '<p class="panel-empty">Chưa có dữ liệu đồ thị cho câu hỏi này.</p>' + cards;
     }

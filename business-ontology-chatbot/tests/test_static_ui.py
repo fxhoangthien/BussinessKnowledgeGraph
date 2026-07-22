@@ -122,7 +122,8 @@ class ApiContractTests(unittest.TestCase):
     def test_bot_answer_defers_evidence_to_panel(self) -> None:
         bot = _extract_function("renderBotAnswer")
         self.assertIn("renderMarkdown(data.answer)", bot)
-        self.assertIn("panel phải", bot)
+        self.assertIn("Bằng chứng", bot)
+        self.assertIn("bên phải", bot)
         self.assertNotIn("renderEntities(data.entities)", bot)
         self.assertNotIn("renderCitations(data.citations)", bot)
 
