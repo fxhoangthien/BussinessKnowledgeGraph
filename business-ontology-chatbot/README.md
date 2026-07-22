@@ -101,8 +101,8 @@ curl.exe http://127.0.0.1:8000/api/v1/health
   "graph_loaded": true,
   "index_ready": true,
   "llm_backend": "gemini",
-  "node_count": 296,
-  "edge_count": 1919,
+  "node_count": 225,
+  "edge_count": 1775,
   "chunk_count": 4643,
   "hints": []
 }
@@ -182,7 +182,7 @@ python -m pytest tests/test_static_ui.py -v   # riêng contract UI tĩnh
 
 ## Cảnh báo dangling-edge hiện tại
 
-`python scripts/validate_graph.py` trên dữ liệu hiện tại báo **Graph valid: 296 nodes, 1919 edges, 80 complete modules (15 dangling-edge warnings)**. 15 cạnh sau trỏ tới mã module chưa tồn tại trong `graph/nodes.json` (lỗi nội dung nguồn ở `docs/`/`schema/`, không phải lỗi của app; các cạnh này được bỏ qua khi truy vấn):
+`python scripts/validate_graph.py` trên dữ liệu hiện tại báo **Graph valid: 225 nodes, 1775 edges, 80 complete modules (15 dangling-edge warnings)**. 15 cạnh sau trỏ tới mã module chưa tồn tại trong `graph/nodes.json` (lỗi nội dung nguồn ở `docs/`/`schema/`, không phải lỗi của app; các cạnh này được bỏ qua khi truy vấn):
 
 ```text
 MOD-AC01  -> MOD-FN01
