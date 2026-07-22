@@ -41,11 +41,217 @@
     }
 
     .page {
-      max-width: 820px;
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       min-height: calc(100vh - 2.5rem);
+    }
+
+    .demo-layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.25rem;
+      min-height: 0;
+      align-items: stretch;
+    }
+
+    .demo-panel {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      padding: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    .panel-tabs {
+      display: flex;
+      gap: 0.35rem;
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-tabs button {
+      flex: 1;
+      min-height: 44px;
+      padding: 0.6rem 0.5rem;
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: inherit;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .panel-tabs button[aria-selected="true"] {
+      color: var(--navy);
+      border-bottom-color: var(--gold);
+    }
+
+    [role="tabpanel"] {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+    }
+
+    .panel-empty,
+    .panel-error {
+      margin: 0;
+      padding: 0.5rem 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .panel-error { color: #9b2c2c; }
+
+    .evidence-cue {
+      margin: 0.5rem 0 0;
+      font-size: 0.82rem;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .graph-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .graph-toolbar button {
+      min-height: 44px;
+      padding: 0.4rem 0.85rem;
+      font-size: 0.82rem;
+      font-family: inherit;
+      color: var(--ink);
+      background: var(--chip-bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    #graph-canvas {
+      width: 100%;
+      height: 320px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .graph-node circle {
+      fill: var(--surface);
+      stroke: var(--navy);
+      stroke-width: 2px;
+      cursor: pointer;
+    }
+
+    .graph-node.type-module circle { stroke: var(--navy); }
+    .graph-node.type-framework circle { stroke: #6d4c9f; }
+    .graph-node.type-concept circle { stroke: #1f6f78; }
+    .graph-node.type-standard circle { stroke: #8a5a12; }
+    .graph-node.type-law circle { stroke: #7a2e2e; }
+    .graph-node.type-company circle { stroke: #2e5d3a; }
+
+    .graph-node-label {
+      font-size: 10px;
+      text-anchor: middle;
+      fill: var(--ink);
+    }
+
+    .graph-node.is-dimmed { opacity: 0.25; }
+
+    .graph-edge {
+      stroke: var(--line);
+      stroke-width: 1.5px;
+    }
+
+    .graph-edge-label {
+      font-size: 8px;
+      text-anchor: middle;
+      fill: var(--muted);
+    }
+
+    #graph-detail { margin-top: 0.6rem; font-size: 0.85rem; }
+
+    .node-detail {
+      padding: 0.5rem 0.7rem;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    #module-q {
+      width: 100%;
+      min-height: 44px;
+      margin-bottom: 0.6rem;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .module-row {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      gap: 0.5rem;
+      min-height: 44px;
+      margin-bottom: 0.35rem;
+      padding: 0.5rem 0.6rem;
+      font-family: inherit;
+      font-size: 0.85rem;
+      text-align: left;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .module-code {
+      font-weight: 700;
+      color: var(--navy);
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    .module-name { flex: 1; }
+
+    .module-detail-card {
+      padding: 0.6rem 0.8rem;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .module-sections {
+      margin: 0.5rem 0 0;
+      padding-left: 1.1rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .module-source {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    @media (max-width: 960px) {
+      .demo-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .demo-panel {
+        min-height: 420px;
+      }
     }
 
     .masthead {
@@ -404,14 +610,38 @@
       <h1>Business OS Handbook</h1>
       <p class="subtitle">Hỏi đáp ontology: module, framework, chuẩn mực, luật và case doanh nghiệp</p>
     </header>
-    <section class="chat-shell" aria-label="Cuộc trò chuyện">
-      <div id="log" aria-live="polite" aria-busy="false"></div>
-      <form id="f" class="composer">
-        <label for="q" class="sr-only">Câu hỏi</label>
-        <input type="text" id="q" placeholder="Ví dụ: BLLĐ thay đổi ảnh hưởng module nào?" autocomplete="off" required />
-        <button type="submit" id="btn">Gửi</button>
-      </form>
-    </section>
+    <div class="demo-layout">
+      <section class="chat-shell" aria-label="Cuộc trò chuyện">
+        <div id="log" aria-live="polite" aria-busy="false"></div>
+        <form id="f" class="composer">
+          <label for="q" class="sr-only">Câu hỏi</label>
+          <input type="text" id="q" placeholder="Ví dụ: BLLĐ thay đổi ảnh hưởng module nào?" autocomplete="off" required />
+          <button type="submit" id="btn">Gửi</button>
+        </form>
+      </section>
+      <aside class="demo-panel" aria-label="Nguồn trả lời">
+        <div class="panel-tabs" role="tablist">
+          <button type="button" role="tab" id="tab-evidence" aria-selected="true" aria-controls="panel-evidence">Bằng chứng</button>
+          <button type="button" role="tab" id="tab-graph" aria-selected="false" aria-controls="panel-graph">Đồ thị</button>
+          <button type="button" role="tab" id="tab-modules" aria-selected="false" aria-controls="panel-modules">Modules</button>
+        </div>
+        <div id="panel-evidence" role="tabpanel" aria-labelledby="tab-evidence"></div>
+        <div id="panel-graph" role="tabpanel" aria-labelledby="tab-graph" hidden>
+          <div class="graph-toolbar">
+            <button type="button" id="btn-expand-graph">Mở rộng toàn đồ thị</button>
+            <button type="button" id="btn-subgraph" hidden>Quay về subgraph câu hỏi</button>
+          </div>
+          <svg id="graph-canvas" viewBox="0 0 480 320" role="img" aria-label="Sơ đồ quan hệ thực thể"></svg>
+          <div id="graph-detail"></div>
+        </div>
+        <div id="panel-modules" role="tabpanel" aria-labelledby="tab-modules" hidden>
+          <label for="module-q" class="sr-only">Tìm module</label>
+          <input id="module-q" type="search" placeholder="Tìm module…" autocomplete="off" />
+          <div id="module-list"></div>
+          <div id="module-detail"></div>
+        </div>
+      </aside>
+    </div>
   </main>
   <script>
     const log = document.getElementById('log');
@@ -609,12 +839,333 @@
     function renderBotAnswer(data) {
       return (
         renderMarkdown(data.answer) +
+        '<p class="evidence-cue">Chi tiết bằng chứng ở panel phải.</p>'
+      );
+    }
+
+    let latestChat = null;
+    let graphMode = 'subgraph';
+    let lastSeedIds = [];
+    let modulesCache = null;
+    let moduleSearchTimer = null;
+
+    function updateEvidencePanel(data, errorText) {
+      const root = document.getElementById('panel-evidence');
+      if (errorText) {
+        root.innerHTML = '<p class="panel-error">' + escapeHtml(errorText) + '</p>';
+        return;
+      }
+      if (!data) {
+        root.innerHTML = '<p class="panel-empty">Hỏi một câu để xem nguồn &amp; đồ thị được dùng.</p>';
+        return;
+      }
+      root.innerHTML =
         renderMeta(data) +
         renderEntities(data.entities) +
         renderRelations(data.relations) +
-        renderCitations(data.citations)
-      );
+        renderCitations(data.citations);
     }
+
+    const TABS = ['evidence', 'graph', 'modules'];
+
+    function selectTab(name) {
+      TABS.forEach((key) => {
+        const active = key === name;
+        document.getElementById('tab-' + key).setAttribute('aria-selected', active ? 'true' : 'false');
+        document.getElementById('panel-' + key).hidden = !active;
+      });
+      if (name === 'modules' && !modulesCache) {
+        loadModules('');
+      }
+    }
+
+    TABS.forEach((key) => {
+      document.getElementById('tab-' + key).addEventListener('click', () => selectTab(key));
+    });
+
+    async function parseJsonResponse(res) {
+      const raw = await res.text();
+      let data;
+      try {
+        data = JSON.parse(raw);
+      } catch {
+        throw new Error(res.ok ? raw.slice(0, 200) : ('HTTP ' + res.status + ': ' + raw.slice(0, 200)));
+      }
+      if (!res.ok) {
+        const detail = data.detail;
+        throw new Error(typeof detail === 'string' ? detail : (detail ? JSON.stringify(detail) : res.statusText));
+      }
+      return data;
+    }
+
+    async function fetchGraph(params) {
+      const qs = new URLSearchParams(params).toString();
+      const res = await fetch('/api/v1/graph' + (qs ? '?' + qs : ''));
+      return parseJsonResponse(res);
+    }
+
+    async function fetchModules(params) {
+      const qs = new URLSearchParams(params).toString();
+      const res = await fetch('/api/v1/modules' + (qs ? '?' + qs : ''));
+      return parseJsonResponse(res);
+    }
+
+    async function fetchModuleDetail(code) {
+      const res = await fetch('/api/v1/modules/' + encodeURIComponent(code));
+      return parseJsonResponse(res);
+    }
+
+    const GRAPH_WIDTH = 480;
+    const GRAPH_HEIGHT = 320;
+
+    function computeLayout(nodes, edges) {
+      const positions = {};
+      const total = nodes.length;
+      nodes.forEach((node, idx) => {
+        const angle = (idx / Math.max(total, 1)) * Math.PI * 2;
+        positions[node.id] = {
+          x: GRAPH_WIDTH / 2 + Math.cos(angle) * (GRAPH_WIDTH / 3),
+          y: GRAPH_HEIGHT / 2 + Math.sin(angle) * (GRAPH_HEIGHT / 3),
+        };
+      });
+      const pairs = edges
+        .map((edge) => [positions[edge.from_id], positions[edge.to_id]])
+        .filter(([a, b]) => a && b);
+
+      for (let tick = 0; tick < 80; tick += 1) {
+        for (let i = 0; i < total; i += 1) {
+          for (let j = i + 1; j < total; j += 1) {
+            const a = positions[nodes[i].id];
+            const b = positions[nodes[j].id];
+            let dx = a.x - b.x;
+            let dy = a.y - b.y;
+            const dist = Math.sqrt(dx * dx + dy * dy) || 0.01;
+            const force = 900 / (dist * dist);
+            dx = (dx / dist) * force;
+            dy = (dy / dist) * force;
+            a.x += dx; a.y += dy;
+            b.x -= dx; b.y -= dy;
+          }
+        }
+        pairs.forEach(([a, b]) => {
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const dist = Math.sqrt(dx * dx + dy * dy) || 0.01;
+          const force = (dist - 110) * 0.02;
+          const fx = (dx / dist) * force;
+          const fy = (dy / dist) * force;
+          a.x += fx; a.y += fy;
+          b.x -= fx; b.y -= fy;
+        });
+        nodes.forEach((node) => {
+          const p = positions[node.id];
+          p.x = Math.min(GRAPH_WIDTH - 24, Math.max(24, p.x));
+          p.y = Math.min(GRAPH_HEIGHT - 24, Math.max(24, p.y));
+        });
+      }
+      return positions;
+    }
+
+    function renderGraphEmpty() {
+      document.getElementById('graph-canvas').innerHTML = '';
+      const cards = latestChat ? renderEntities(latestChat.entities) : '';
+      document.getElementById('graph-detail').innerHTML =
+        '<p class="panel-empty">Chưa có dữ liệu đồ thị cho câu hỏi này.</p>' + cards;
+    }
+
+    function renderGraphError(message) {
+      document.getElementById('graph-canvas').innerHTML = '';
+      document.getElementById('graph-detail').innerHTML =
+        '<p class="panel-error">' + escapeHtml(message) + '</p>';
+    }
+
+    function selectGraphNode(node, edges) {
+      const svg = document.getElementById('graph-canvas');
+      const neighborIds = new Set([node.id]);
+      edges.forEach((edge) => {
+        if (edge.from_id === node.id) neighborIds.add(edge.to_id);
+        if (edge.to_id === node.id) neighborIds.add(edge.from_id);
+      });
+      svg.querySelectorAll('.graph-node').forEach((g) => {
+        g.classList.toggle('is-dimmed', !neighborIds.has(g.dataset.nodeId));
+      });
+      const aliases = (node.aliases || []).join(', ');
+      document.getElementById('graph-detail').innerHTML =
+        '<div class="node-detail">' +
+        '<p class="entity-type">' + escapeHtml(node.type) + '</p>' +
+        '<p class="entity-label">' + escapeHtml(node.label) + '</p>' +
+        '<p class="entity-id">' + escapeHtml(node.id) + '</p>' +
+        (aliases ? '<p class="module-source">' + escapeHtml(aliases) + '</p>' : '') +
+        '</div>';
+    }
+
+    function renderGraph(data) {
+      const svg = document.getElementById('graph-canvas');
+      svg.innerHTML = '';
+      document.getElementById('graph-detail').innerHTML = '';
+      const nodes = data.nodes || [];
+      const edges = data.edges || [];
+      if (!nodes.length) {
+        renderGraphEmpty();
+        return;
+      }
+      const positions = computeLayout(nodes, edges);
+      const svgns = 'http://www.w3.org/2000/svg';
+
+      edges.forEach((edge) => {
+        const a = positions[edge.from_id];
+        const b = positions[edge.to_id];
+        if (!a || !b) return;
+        const line = document.createElementNS(svgns, 'line');
+        line.setAttribute('x1', a.x);
+        line.setAttribute('y1', a.y);
+        line.setAttribute('x2', b.x);
+        line.setAttribute('y2', b.y);
+        line.setAttribute('class', 'graph-edge');
+        svg.appendChild(line);
+
+        const label = document.createElementNS(svgns, 'text');
+        label.setAttribute('x', (a.x + b.x) / 2);
+        label.setAttribute('y', (a.y + b.y) / 2);
+        label.setAttribute('class', 'graph-edge-label');
+        label.textContent = edge.relation;
+        svg.appendChild(label);
+      });
+
+      nodes.forEach((node) => {
+        const p = positions[node.id];
+        const typeClass = ENTITY_TYPE_CLASSES[node.type] || 'type-other';
+        const g = document.createElementNS(svgns, 'g');
+        g.setAttribute('class', 'graph-node ' + typeClass);
+        g.dataset.nodeId = node.id;
+
+        const circle = document.createElementNS(svgns, 'circle');
+        circle.setAttribute('cx', p.x);
+        circle.setAttribute('cy', p.y);
+        circle.setAttribute('r', 16);
+        g.appendChild(circle);
+
+        const text = document.createElementNS(svgns, 'text');
+        text.setAttribute('x', p.x);
+        text.setAttribute('y', p.y + 28);
+        text.setAttribute('class', 'graph-node-label');
+        text.textContent = node.label;
+        g.appendChild(text);
+
+        g.addEventListener('click', () => selectGraphNode(node, edges));
+        svg.appendChild(g);
+      });
+
+      if (data.truncated) {
+        const note = document.createElement('p');
+        note.className = 'panel-empty';
+        note.textContent = 'Đã giới hạn số node hiển thị.';
+        document.getElementById('graph-detail').appendChild(note);
+      }
+    }
+
+    async function loadGraphSubgraph(seedIds) {
+      lastSeedIds = seedIds || [];
+      graphMode = 'subgraph';
+      document.getElementById('btn-subgraph').hidden = true;
+      if (!lastSeedIds.length) {
+        renderGraphEmpty();
+        return;
+      }
+      try {
+        const data = await fetchGraph({ mode: 'subgraph', seed_ids: lastSeedIds.join(','), depth: 1 });
+        renderGraph(data);
+      } catch (err) {
+        renderGraphError(String(err.message));
+      }
+    }
+
+    async function loadGraphFull() {
+      graphMode = 'full';
+      document.getElementById('btn-subgraph').hidden = false;
+      try {
+        const data = await fetchGraph({ mode: 'full', limit: 120 });
+        renderGraph(data);
+      } catch (err) {
+        renderGraphError(String(err.message));
+      }
+    }
+
+    document.getElementById('btn-expand-graph').addEventListener('click', () => {
+      loadGraphFull();
+    });
+    document.getElementById('btn-subgraph').addEventListener('click', () => {
+      loadGraphSubgraph(lastSeedIds);
+    });
+
+    function renderModuleList(modules) {
+      const listEl = document.getElementById('module-list');
+      if (!modules.length) {
+        listEl.innerHTML = '<p class="panel-empty">Không tìm thấy module.</p>';
+        return;
+      }
+      const citedCodes = new Set(
+        ((latestChat && latestChat.citations) || []).map((citation) => citation.module_code)
+      );
+      listEl.innerHTML = modules.map((mod) => {
+        const badge = citedCodes.has(mod.code)
+          ? '<span class="citation-badge">đang dùng làm nguồn</span>'
+          : '';
+        return (
+          '<button type="button" class="module-row" data-code="' + escapeHtml(mod.code) + '">' +
+          '<span class="module-code">' + escapeHtml(mod.code) + '</span>' +
+          '<span class="module-name">' + escapeHtml(mod.name) + '</span>' +
+          badge +
+          '</button>'
+        );
+      }).join('');
+      listEl.querySelectorAll('.module-row').forEach((row) => {
+        row.addEventListener('click', () => loadModuleDetail(row.dataset.code));
+      });
+    }
+
+    async function loadModules(q) {
+      const listEl = document.getElementById('module-list');
+      listEl.innerHTML = '<p class="panel-empty">Đang tải…</p>';
+      try {
+        const data = await fetchModules({ q: q || '', limit: 50 });
+        modulesCache = data.modules || [];
+        renderModuleList(modulesCache);
+      } catch (err) {
+        listEl.innerHTML = '<p class="panel-error">' + escapeHtml(String(err.message)) + '</p>';
+      }
+    }
+
+    function renderModuleDetail(mod) {
+      const sections = (mod.sections || []).map((section) => (
+        '<li>' + escapeHtml(section.section) +
+        ' <span class="module-source">' + escapeHtml(section.source_path) + '</span></li>'
+      )).join('');
+      document.getElementById('module-detail').innerHTML =
+        '<div class="module-detail-card">' +
+        '<p class="entity-label">' + escapeHtml(mod.name) + '</p>' +
+        '<p class="entity-id">' + escapeHtml(mod.code) + '</p>' +
+        '<p class="backend">' + escapeHtml(mod.domain) + '</p>' +
+        '<ul class="module-sections">' + sections + '</ul>' +
+        '</div>';
+    }
+
+    async function loadModuleDetail(code) {
+      const detailEl = document.getElementById('module-detail');
+      detailEl.innerHTML = '<p class="panel-empty">Đang tải…</p>';
+      try {
+        const data = await fetchModuleDetail(code);
+        renderModuleDetail(data);
+      } catch (err) {
+        detailEl.innerHTML = '<p class="panel-error">' + escapeHtml(String(err.message)) + '</p>';
+      }
+    }
+
+    document.getElementById('module-q').addEventListener('input', (e) => {
+      clearTimeout(moduleSearchTimer);
+      const value = e.target.value.trim();
+      moduleSearchTimer = setTimeout(() => loadModules(value), 200);
+    });
 
     function addMsg(role, html, state) {
       const d = document.createElement('div');
@@ -653,8 +1204,19 @@
           throw new Error(msg);
         }
         addMsg('bot', renderBotAnswer(data));
+        latestChat = data;
+        updateEvidencePanel(data);
+        selectTab('evidence');
+        const seedIds = new Set();
+        (data.entities || []).forEach((entity) => seedIds.add(entity.id));
+        (data.relations || []).forEach((relation) => {
+          seedIds.add(relation.from_id);
+          seedIds.add(relation.to_id);
+        });
+        loadGraphSubgraph(Array.from(seedIds));
       } catch (err) {
         addMsg('bot', '<span class="error-label">Lỗi:</span> ' + escapeHtml(String(err.message)), 'error');
+        updateEvidencePanel(null, err.message);
       } finally {
         loading.remove();
         log.setAttribute('aria-busy', 'false');
@@ -668,6 +1230,9 @@
       'Xin chào! Hỏi tôi về module, framework, chuẩn mực, luật hoặc case doanh nghiệp ' +
       'trong Business OS Handbook. Ví dụ: HR02 dạy những gì? SCOR được dạy ở đâu?'
     );
+    updateEvidencePanel(null);
+    renderGraphEmpty();
+    loadModules('');
     input.focus();
   </script>
 </body>
