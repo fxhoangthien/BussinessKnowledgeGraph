@@ -1216,7 +1216,9 @@
         loadGraphSubgraph(Array.from(seedIds));
       } catch (err) {
         addMsg('bot', '<span class="error-label">Lỗi:</span> ' + escapeHtml(String(err.message)), 'error');
-        updateEvidencePanel(null, err.message);
+        if (!latestChat) {
+          updateEvidencePanel(null, err.message);
+        }
       } finally {
         loading.remove();
         log.setAttribute('aria-busy', 'false');

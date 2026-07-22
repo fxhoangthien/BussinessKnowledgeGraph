@@ -241,16 +241,17 @@ class MetadataRenderingTests(unittest.TestCase):
 
 class NoUnescapedInterpolationTests(unittest.TestCase):
     def test_every_data_interpolation_is_escaped_or_formatted(self) -> None:
-        """Any `data.X`, `entity.X`, `relation.X`, or `c.X` used in HTML
-        string concatenation must be wrapped in escapeHtml (directly or via
-        formatScore, which feeds escapeHtml)."""
+        """Any `data.X`, `entity.X`, `relation.X`, `c.X`, `mod.X`, `section.X`,
+        `node.X`, or `citation.X` used in HTML string concatenation must be
+        wrapped in escapeHtml (directly or via formatScore, which feeds
+        escapeHtml)."""
 
         script = HTML[HTML.index("<script>") : HTML.index("</script>")]
         pattern = re.compile(
             r"'\s*\+\s*(?!escapeHtml\()(?!formatInline\()(?!renderMarkdown\()"
             r"(?!renderMeta\()(?!renderEntities\()(?!renderRelations\()"
             r"(?!renderCitations\()(?!renderBotAnswer\()(?!formatScore\()"
-            r"(data|entity|relation|c)\.(\w+)"
+            r"(data|entity|relation|c|mod|section|node|citation)\.(\w+)"
         )
         offenders = pattern.findall(script)
         self.assertEqual(
